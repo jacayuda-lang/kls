@@ -1,0 +1,433 @@
+<title>La conjetura KLS en 2 minutos</title>
+<meta name="description" content="La conjetura KLS contada en una historia animada con voz: cortes, cuellos de botella, paseos al azar, 31 años de carrera y la prueba hecha con ayuda de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Una sola escena oscura tipo pizarra: lienzo vertical 9:16 centrado; tinta azul y naranja = pesas, verde = forma convexa y la constante */
+:root{--bg:#05070f;--ink:#f3efe6;--muted:#9aa3c0;--acc:#2fe0a8;--btn:rgba(255,255,255,.14);color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;overflow:hidden}
+.st{position:absolute;left:50%;top:50%;width:540px;height:960px;transform-origin:50% 50%}
+.st canvas{position:absolute;inset:0;width:540px;height:960px;display:block}
+.tap{position:absolute;top:84px;bottom:0;width:35%;cursor:pointer;z-index:2}.tap.l{left:0}.tap.r{right:0}
+.ctl{position:absolute;right:16px;top:84px;display:flex;gap:8px;z-index:3}
+.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);color:var(--ink);font:700 17px/1 system-ui;cursor:pointer}
+.play{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 28px 120px;background:linear-gradient(transparent 35%,rgba(5,7,15,.94) 72%)}
+.play .go{font:850 26px/1 "Archivo";font-stretch:80%;text-transform:uppercase;border:0;border-radius:999px;padding:20px 30px;background:var(--acc);color:#06281d;cursor:pointer}
+.play p{margin:0;font:500 14px/1.3 "Archivo";color:var(--muted);text-align:center}
+.end{position:absolute;left:28px;right:28px;top:690px;z-index:3;display:flex;justify-content:center}
+.end[hidden],.play[hidden]{display:none}
+.end a{font:800 19px/1 "Archivo";text-decoration:none;border-radius:999px;padding:15px 22px;background:var(--acc);color:#06281d}
+button:focus-visible,.end a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.play{background:rgba(5,7,15,.9)}}
+</style>
+<div class="st" id="stage" role="img" aria-label="Historia animada sobre la conjetura KLS">
+ <canvas id="cv" width="1080" height="1920"></canvas>
+ <div class="tap l" id="tapl" aria-hidden="true"></div><div class="tap r" id="tapr" aria-hidden="true"></div>
+ <div class="ctl" id="ctl"><button type="button" id="b-pp" aria-label="Pausa">❚❚</button><button type="button" id="b-snd" aria-label="Quitar sonido">🔊</button></div>
+ <div class="end" id="end" hidden><a id="endlink" href="https://jacayuda-lang.github.io/kls/" target="_blank" rel="noopener">Ver el recorrido interactivo</a></div>
+ <div class="play" id="play"><button type="button" class="go" id="b-go">▶ Ver la historia</button><p>1 min 53 s · con voz · toca a los lados para avanzar o volver</p></div>
+</div>
+<script>
+(()=>{
+const TL = [{"id": "k00", "cap": 0, "parte": 1, "texto": "Coge una forma y pártela en dos trozos iguales con el corte más corto que puedas.", "start": 0.7, "dur": 4.221}, {"id": "k01", "cap": 0, "parte": 1, "texto": "Si la forma tiene un cuello estrecho, como unas pesas, el corte más corto pasa por el cuello. Eso es un cuello de botella.", "start": 5.371, "dur": 7.562}, {"id": "k02", "cap": 1, "parte": 1, "texto": "¿Y por qué importa un cuello de botella?", "start": 13.783, "dur": 1.788}, {"id": "k03", "cap": 1, "parte": 1, "texto": "Porque muchos cálculos no tienen fórmula. El ordenador los resuelve sacando muestras: da saltos al azar dentro de la forma y apunta dónde cae.", "start": 16.02, "dur": 8.201}, {"id": "k04", "cap": 1, "parte": 1, "texto": "Si hay un cuello estrecho, los saltos se quedan atrapados en un lado y el resultado sale mal o tarda una eternidad. Sin cuello, se reparten enseguida.", "start": 24.672, "dur": 8.931}, {"id": "k05", "cap": 2, "parte": 2, "texto": "Las formas convexas son las que no tienen entrantes, como un huevo o un balón. Y la intuición dice que en ellas no hay cuellos de botella.", "start": 34.452, "dur": 7.87}, {"id": "k06", "cap": 3, "parte": 2, "texto": "La conjetura KLS lo hace preciso: en una forma convexa, el mejor corte posible nunca es mucho mejor que el mejor corte recto.", "start": 43.172, "dur": 7.423}, {"id": "k07", "cap": 3, "parte": 2, "texto": "Y tiene que valer en cualquier número de dimensiones. Los ordenadores trabajan con miles, y ahí la intuición falla.", "start": 51.046, "dur": 6.869}, {"id": "k08", "cap": 4, "parte": 2, "texto": "Por eso, durante 31 años, todas las pruebas dejaban un margen que crecía con las dimensiones. Cada vez más pequeño, pero crecía.", "start": 58.765, "dur": 8.399}, {"id": "k09", "cap": 4, "parte": 3, "texto": "Ahora se ha demostrado que ese margen es una constante: no crece nunca. La conjetura es cierta.", "start": 67.614, "dur": 6.227}, {"id": "k10", "cap": 5, "parte": 3, "texto": "Lo consiguieron dos investigadores dirigiendo agentes de inteligencia artificial. La IA exploró más de 100 caminos; las personas eligieron, montaron la prueba y la comprobaron.", "start": 74.69, "dur": 10.163}, {"id": "k11", "cap": 5, "parte": 3, "texto": "Otro equipo sacó una segunda prueba a partir de su idea, y cuenta que ChatGPT encontró la mayoría de sus demostraciones.", "start": 85.303, "dur": 6.533}, {"id": "k12", "cap": 6, "parte": 3, "texto": "Conclusión: en las formas convexas no hay cuellos de botella escondidos. Explorarlas a saltos funciona, tengan las dimensiones que tengan.", "start": 92.686, "dur": 8.221}, {"id": "k13", "cap": 6, "parte": 3, "texto": "Y la otra conclusión: la IA ya ayuda a resolver problemas de matemáticas de primer nivel, con personas al mando y a la espera de que lo revisen los expertos.", "start": 101.356, "dur": 8.136}];
+const TOTAL = 112.99;
+const VIDEO = /[?&]video\b/.test(location.search);
+const S = {}; TL.forEach(x => S[x.id] = x);
+const has = id => !!S[id];
+const st = id => S[id] ? S[id].start : 1e9, en = id => S[id] ? S[id].start + S[id].dur : 1e9;
+const PARTE = TL.every(x => x.parte === TL[0].parte) && TL.length < 12 ? TL[0].parte : 0;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eb = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const es = (v, d = 0) => v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* ---------- tiempos de cada palabra (subtítulos y sincronía) ---------- */
+const PUN = /[.,:;?!]$/;
+TL.forEach(L => {
+  const words = L.texto.split(/\s+/);
+  const w = words.map(x => x.length + 1.5 + (PUN.test(x) ? (/[,:;]$/.test(x) ? 4 : 7) : 0));
+  const tot = w.reduce((a, b) => a + b, 0), usable = L.dur - 0.3; let acc = 0.1;
+  L.words = words.map((x, i) => { const s = L.start + acc; acc += w[i] / tot * usable; return { x, s }; });
+  L.chunks = []; let cur = [];
+  L.words.forEach((wd, i) => { cur.push(i); if (cur.length >= 5 || (PUN.test(wd.x) && cur.length >= 2) || i === L.words.length - 1) { L.chunks.push(cur); cur = []; } });
+});
+const norm = s => s.replace(/[.,:;?!¿¡«»]/g, "").toLowerCase();
+const wt = (id, tok) => { const L = S[id]; if (!L) return 1e9; const w = L.words.find(w => norm(w.x) === tok) || L.words.find(w => norm(w.x).includes(tok)); return w ? w.s : L.start; };
+
+/* ---------- geometría (calculada aquí, no dibujada a mano) ---------- */
+// Pesas: dos discos de radio R con centros en ±D unidos por un cuello de semialtura H.
+const R = 0.8, D = 1.15, H = 0.11, A0 = Math.asin(H / R);
+const PESAS = []; {
+  const nA = 90;
+  for (let k = 0; k <= nA; k++) { const th = Math.PI - A0 - k / nA * (2 * Math.PI - 2 * A0); PESAS.push([D + R * Math.cos(th), R * Math.sin(th)]); }
+  for (let k = 0; k <= nA; k++) { const th = -A0 - k / nA * (2 * Math.PI - 2 * A0); PESAS.push([-D + R * Math.cos(th), R * Math.sin(th)]); }
+}
+const HUEVO = []; for (let k = 0; k < 160; k++) { const th = k / 160 * 2 * Math.PI; HUEVO.push([1.75 * Math.cos(th), 1.0 * Math.sin(th)]); }
+function dentro(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+// longitud del corte recto que pasa por el centro con dirección phi (las dos formas son simétricas: siempre deja dos mitades iguales)
+function corte(P, phi) {
+  const ux = Math.cos(phi), uy = Math.sin(phi), ss = [];
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const [ax, ay] = P[j], [bx, by] = P[i], ex = bx - ax, ey = by - ay, den = ux * ey - uy * ex;
+    if (Math.abs(den) < 1e-12) continue;
+    const s = (ax * ey - ay * ex) / den, u = (ax * uy - ay * ux) / den;
+    if (u >= 0 && u < 1) ss.push(s);
+  }
+  ss.sort((a, b) => a - b); let L = 0; const segs = [];
+  for (let i = 0; i + 1 < ss.length; i += 2) { L += ss[i + 1] - ss[i]; segs.push([ss[i], ss[i + 1]]); }
+  return { L, segs };
+}
+function area(P) { let a = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) a += P[j][0] * P[i][1] - P[i][0] * P[j][1]; return Math.abs(a) / 2; }
+const AREA_P = area(PESAS);
+let MIN_H = 9; for (let k = 0; k < 180; k++) MIN_H = Math.min(MIN_H, corte(HUEVO, k / 180 * Math.PI).L);
+
+/* ---------- paseos al azar (ball walk), precalculados con semilla fija ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const NP = 260, NS = 420, DELTA = 0.2;
+function paseo(P, x0, seed) {
+  const r = rng(seed), X = new Float32Array(NP * NS), Y = new Float32Array(NP * NS), frac = new Float32Array(NS);
+  const xs = [], ys = [];
+  for (let i = 0; i < NP; i++) { let x, y; do { x = x0 + (r() - 0.5) * 0.5; y = (r() - 0.5) * 0.5; } while (!dentro(P, x, y)); xs.push(x); ys.push(y); }
+  for (let s = 0; s < NS; s++) {
+    let der = 0;
+    for (let i = 0; i < NP; i++) {
+      if (s) { const a = r() * 2 * Math.PI, d = DELTA * Math.sqrt(r()), nx = xs[i] + d * Math.cos(a), ny = ys[i] + d * Math.sin(a); if (dentro(P, nx, ny)) { xs[i] = nx; ys[i] = ny; } }
+      X[s * NP + i] = xs[i]; Y[s * NP + i] = ys[i]; if (xs[i] > 0) der++;
+    }
+    frac[s] = der / NP;
+  }
+  return { X, Y, frac };
+}
+const WP = paseo(PESAS, -D - 0.15, 11), WH = paseo(HUEVO, -1.25, 12);
+
+/* ---------- cotas de la constante KLS (solo la forma, sin constantes) ---------- */
+const lstar = x => { let k = 0; while (x > 1) { x = Math.log(x); k++; } return k; };
+const COTAS = [
+  { f: n => Math.sqrt(n), lab: "√n", year: "1995", tok: ["k08", "raíz"] },
+  { f: n => Math.pow(n, 0.25), lab: "n^¼", year: "2017", tok: ["k08", "cuarto"] },
+  { f: n => Math.sqrt(Math.log(n)), lab: "√log n", year: "2023", tok: ["k08", "logaritmos"] },
+  { f: n => Math.pow(Math.log(n), 0.25), lab: "(log n)^¼", year: "jul. 26", tok: ["k08", "pequeños"] },
+  { f: n => Math.max(1, lstar(n)), lab: "log* n", year: "1 oct.", tok: ["k09", "crece"] },
+  { f: () => 1, lab: "constante", year: "4 oct.", tok: ["k09", "constante"] },
+];
+
+/* ---------- lienzo ---------- */
+const cv = $("cv"), ctx = cv.getContext("2d");
+const COL = { bg: "#0e1020", panel: "#151a33", line: "rgba(255,255,255,.09)", ink: "#f3efe6", muted: "#9aa3c0", blue: "#4f9cff", orange: "#ff7a3d", teal: "#2fe0a8", red: "#ff4d5e", dim: "#2a3152", yellow: "#ffc400" };
+function font(size, { w = 800, cond = true, serif = false } = {}) {
+  ctx.font = serif ? `italic 600 ${size}px "Newsreader", Georgia, serif` : `${w} ${size}px "Archivo", system-ui, sans-serif`;
+  ctx.fontStretch = cond && !serif ? "condensed" : "normal";
+}
+function text(s, x, y, size, color = COL.ink, o = {}) { font(size, o); ctx.fillStyle = color; ctx.textAlign = o.align || "left"; ctx.textBaseline = o.base || "alphabetic"; ctx.fillText(s, x, y); }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function withA(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= a; fn(); ctx.restore(); }
+const win = (t, a, b, fi = 0.4, fo = 0.35) => Math.min(eo((t - a) / fi), eo((b - t) / fo));
+function popIn(t, a, fn, { sc = 0.5, rot = 0, cx = 270, cy = 480, dur = 0.45 } = {}) {
+  const k = clamp((t - a) / dur); if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha *= clamp(k * 2.5); ctx.translate(cx, cy); const s = sc + (1 - sc) * eb(k); ctx.scale(s, s); ctx.rotate(rot * Math.PI / 180); ctx.translate(-cx, -cy); fn(); ctx.restore();
+}
+function sticker(s, cx, cy, size, bg, t, a, rot = -4, fg = "#fff") {
+  popIn(t, a, () => { font(size); const w = ctx.measureText(s.toUpperCase()).width + 34; rr(cx - w / 2, cy - size * 0.82, w, size * 1.3, 12); ctx.fillStyle = bg; ctx.fill(); text(s.toUpperCase(), cx, cy + size * 0.12, size, fg, { align: "center" }); }, { sc: 0.3, rot, cx, cy });
+}
+function title(s, t, a, b) {
+  withA(win(t, a, b), () => { font(46); const k = eo((t - a) / 0.5); ctx.save(); ctx.translate(0, (1 - k) * 24);
+    const parts = s.split("|"); let x = 28; parts.forEach((p, i) => { text(p.toUpperCase(), x, 132, 46, i % 2 ? COL.teal : COL.ink); font(46); x += ctx.measureText(p.toUpperCase()).width; }); ctx.restore(); });
+}
+function panel(x, y, w, h) { rr(x, y, w, h, 18); ctx.fillStyle = COL.panel; ctx.fill(); }
+function dot(x, y, r, c) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = c; ctx.fill(); }
+function forma(P, cx, cy, sc, { fill = "rgba(79,156,255,.16)", stroke = COL.blue, w = 3 } = {}) {
+  ctx.beginPath(); P.forEach(([x, y], i) => i ? ctx.lineTo(cx + x * sc, cy - y * sc) : ctx.moveTo(cx + x * sc, cy - y * sc)); ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke();
+}
+function cutLine(P, cx, cy, sc, phi, color, w = 5) {
+  const c = corte(P, phi), ux = Math.cos(phi), uy = Math.sin(phi);
+  ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = "round";
+  c.segs.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(cx + a * ux * sc, cy - a * uy * sc); ctx.lineTo(cx + b * ux * sc, cy - b * uy * sc); ctx.stroke(); });
+  ctx.lineCap = "butt"; return c.L;
+}
+function lectura(x, y, etiqueta, valor, color) {
+  rr(x, y, 220, 64, 12); ctx.fillStyle = "#0b0e1d"; ctx.fill();
+  text(etiqueta, x + 14, y + 24, 15, COL.muted, { w: 600, cond: false }); text(valor, x + 14, y + 54, 28, color);
+}
+
+/* ---------- capítulos ---------- */
+const CAPS = ["Corte", "Por qué", "Convexo", "Conjetura", "Margen", "IA", "Conclusión"];
+const capStart = CAPS.map((_, c) => { const f = TL.find(x => x.cap === c); return c === 0 ? 0 : f ? f.start - 0.15 : 1e9; });
+const capEnd = CAPS.map((_, c) => c < CAPS.length - 1 ? capStart[c + 1] : TOTAL);
+function idea(s, t, a, y = 770) {
+  popIn(t, a, () => { font(16); const lab = "IDEA CLAVE · ", dl = ctx.measureText(lab).width; font(22, { w: 700 }); const w = dl + ctx.measureText(s).width + 36;
+    rr(270 - w / 2, y - 26, w, 40, 20); ctx.fillStyle = "rgba(47,224,168,.18)"; ctx.fill();
+    text(lab, 270 - w / 2 + 18, y + 1, 16, COL.teal); text(s, 270 - w / 2 + 18 + dl, y + 2, 22, COL.ink, { w: 700 }); }, { cy: y, sc: 0.7 });
+}
+
+/* ---------- escenas ---------- */
+function sceneCutDumbbell(t) {
+  const a0 = st("k00") - 0.25, b = en("k01") + 0.3; const A = win(t, a0, b, 0.3); if (A <= 0) return;
+  const t1 = st("k01") - 0.1;
+  title(t < t1 ? "Pártela en |dos" : "Cuello de |botella", t, t < t1 ? a0 : t1, t < t1 ? t1 : b);
+  withA(A, () => {
+    text("EL CORTE MÁS CORTO", 270, 205, 44, COL.ink, { align: "center" });
+    panel(22, 230, 496, 400);
+    const cx = 270, cy = 420, sc = 110;
+    forma(PESAS, cx, cy, sc);
+    const g1 = wt("k01", "cuello"), gir = u => 0.02 + 0.13 * Math.max(0, u);
+    const t00 = st("k00") - 0.3, phi0 = gir(g1 - 0.4 - t00);
+    const phi = t < g1 - 0.4 ? gir(t - 0.4 - t00) : lerp(phi0, Math.PI / 2, eo((t - g1 + 0.4) / 1.0));
+    const fin = t > g1 + 0.9;
+    const L = cutLine(PESAS, cx, cy, sc, phi, fin ? COL.red : COL.orange, 6);
+    lectura(40, 552, "LONGITUD DEL CORTE", es(L, 2), fin ? COL.red : COL.orange);
+    text("dos trozos iguales", 500, 592, 18, COL.muted, { align: "right", w: 600, cond: false });
+    sticker("cuello de botella", 270, 700, 40, COL.red, t, wt("k01", "botella"), -3);
+  });
+}
+function particulas(W, P, x, y, w, h, sc, s, color) {
+  rr(x, y, w, h, 16); ctx.fillStyle = COL.panel; ctx.fill();
+  const cx = x + w / 2, cy = y + h / 2 - 8;
+  forma(P, cx, cy, sc, { fill: "rgba(255,255,255,.04)", stroke: "rgba(255,255,255,.35)", w: 2 });
+  ctx.setLineDash([5, 6]); ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, y + 14); ctx.lineTo(cx, y + h - 50); ctx.stroke(); ctx.setLineDash([]);
+  for (let i = 0; i < NP; i++) dot(cx + W.X[s * NP + i] * sc, cy - W.Y[s * NP + i] * sc, 2.6, color);
+  const f = W.frac[s];
+  rr(x + 14, y + h - 36, w - 28, 20, 8); ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill();
+  if (f > 0.005) { rr(x + 14, y + h - 36, (w - 28) * f, 20, 8); ctx.fillStyle = color; ctx.fill(); }
+  ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.fillRect(x + w / 2 - 1, y + h - 40, 2, 28);
+  text("lado derecho: " + es(100 * f) + " %", x + w - 18, y + 30, 20, COL.ink, { align: "right" });
+}
+function sceneWhy(t) {
+  const a = (has("k02") ? st("k02") : st("k03")) - 0.2, b = (has("x1") ? en("x1") : en("k04")) + 0.3; const A = win(t, a, b); if (A <= 0) return;
+  const t1 = st("k03") - 0.1, tn = st("x1") - 0.1;
+  title(t < t1 ? "¿Por qué |importa?" : t > tn ? "Mira los |números" : "Saltos al |azar", t, t < t1 ? a : t > tn ? tn : t1, t < t1 ? t1 : t > tn ? b : Math.min(b, tn));
+  withA(A, () => {
+    if (t < t1) {
+      if (!has("k02")) return;
+      popIn(t, st("k02"), () => { text("UN CUELLO", 270, 400, 90, COL.ink, { align: "center" }); text("DE BOTELLA…", 270, 490, 90, COL.red, { align: "center" }); text("¿Y QUÉ?", 270, 620, 70, COL.teal, { align: "center" }); }, { cy: 480 });
+      return;
+    }
+    const s = Math.floor(clamp((t - st("k03") - 0.3) * 30, 0, NS - 1));
+    particulas(WP, PESAS, 22, 165, 496, 280, 92, s, COL.orange);
+    particulas(WH, HUEVO, 22, 460, 496, 280, 108, s, COL.teal);
+    text("CON CUELLO", 40, 195, 20, COL.orange); text("SIN CUELLO", 40, 490, 20, COL.teal);
+    withA(clamp((t - wt("k03", "fórmula") + 0.3) / 0.4) * (t < st("k04") ? 1 : 0), () => { rr(60, 425, 420, 44, 22); ctx.fillStyle = "#0b0e1d"; ctx.fill(); text(t < wt("k03", "muestras") ? "sin fórmula…" : "…se calcula con muestras al azar", 270, 454, 19, COL.ink, { align: "center", w: 700, cond: false }); });
+    sticker("atrapados", 400, 400, 30, COL.red, t, wt("k04", "atrapados"), -4);
+    sticker("se reparten", 400, 695, 30, COL.teal, t, wt("k04", "reparten"), 4, "#06281d");
+    idea("un cuello de botella frena al ordenador", t, wt("k04", "eternidad"), 768);
+  });
+}
+const FORMA_C = (() => { const P = []; for (let k = 0; k <= 60; k++) { const th = (40 + 280 * k / 60) * Math.PI / 180; P.push([1.15 * Math.cos(th), 1.15 * Math.sin(th)]); } for (let k = 60; k >= 0; k--) { const th = (40 + 280 * k / 60) * Math.PI / 180; P.push([0.55 * Math.cos(th), 0.55 * Math.sin(th)]); } return P; })();
+function segmento(P, cx, cy, sc, p1, p2) {
+  for (let k = 0; k < 60; k++) { const u0 = k / 60, u1 = (k + 1) / 60, xm = p1[0] + (p2[0] - p1[0]) * (u0 + u1) / 2, ym = p1[1] + (p2[1] - p1[1]) * (u0 + u1) / 2;
+    ctx.strokeStyle = dentro(P, xm, ym) ? COL.teal : COL.red; ctx.lineWidth = 5; ctx.beginPath();
+    ctx.moveTo(cx + (p1[0] + (p2[0] - p1[0]) * u0) * sc, cy - (p1[1] + (p2[1] - p1[1]) * u0) * sc); ctx.lineTo(cx + (p1[0] + (p2[0] - p1[0]) * u1) * sc, cy - (p1[1] + (p2[1] - p1[1]) * u1) * sc); ctx.stroke(); }
+  dot(cx + p1[0] * sc, cy - p1[1] * sc, 7, COL.ink); dot(cx + p2[0] * sc, cy - p2[1] * sc, 7, COL.ink);
+}
+function sceneConvex(t) {
+  const a = st("k05") - 0.2, b = (has("x2") ? en("x2") : en("k05")) + 0.3; const A = win(t, a, b); if (A <= 0) return;
+  const tx = st("x2") - 0.1;
+  title(t < tx ? "¿Qué es |convexa?" : "Entrante = |cuello", t, t < tx ? a : tx, t < tx ? tx : b);
+  withA(A, () => {
+    const u = (t - st("k05")) * 0.8;
+    // arriba: convexa (la línea entre dos puntos nunca se sale)
+    rr(22, 160, 496, 270, 16); ctx.fillStyle = COL.panel; ctx.fill();
+    text("CONVEXA", 40, 192, 22, COL.teal); text("la línea nunca se sale", 500, 192, 18, COL.muted, { align: "right", w: 600, cond: false });
+    forma(HUEVO, 270, 305, 78, { fill: "rgba(47,224,168,.14)", stroke: COL.teal });
+    segmento(HUEVO, 270, 305, 78, [1.35 * Math.cos(u), 0.8 * Math.sin(u)], [1.3 * Math.cos(u + 2.5), 0.75 * Math.sin(u + 2.5)]);
+    // abajo: no convexa (forma de C): la línea se sale por el entrante
+    const k = clamp((t - wt("k05", "entrantes") + 0.2) / 0.4);
+    if (t >= tx) {
+      rr(22, 445, 496, 270, 16); ctx.fillStyle = COL.panel; ctx.fill();
+      text("PESAS: NO CONVEXA", 40, 477, 22, COL.red); text("la línea se sale por la barra", 500, 477, 18, COL.muted, { align: "right", w: 600, cond: false });
+      forma(PESAS, 270, 590, 80, { fill: "rgba(255,77,94,.10)", stroke: COL.red });
+      const kk = 0.02 + 0.98 * eo((t - tx - 0.3) / 1.2);
+      segmento(PESAS, 270, 590, 80, [-1.25, 0.35], [-1.25 + 2.5 * kk, 0.35]);
+      sticker("aquí nace el cuello", 270, 690, 26, COL.red, t, wt("x2", "barra"), -3);
+      idea("sin entrantes, ¿sin cuellos?", t, en("x2") - 0.6, 768);
+      return;
+    }
+    withA(k, () => {
+      rr(22, 445, 496, 270, 16); ctx.fillStyle = COL.panel; ctx.fill();
+      text("NO CONVEXA", 40, 477, 22, COL.red); text("tiene un entrante: la línea se sale", 500, 477, 18, COL.muted, { align: "right", w: 600, cond: false });
+      forma(FORMA_C, 270, 595, 92, { fill: "rgba(255,77,94,.10)", stroke: COL.red });
+      const v = 0.5 * Math.sin(u * 0.9);
+      segmento(FORMA_C, 270, 595, 92, [-0.2 + 0.15 * v, 0.85], [-0.2 - 0.15 * v, -0.85]);
+    });
+    idea("¿sin entrantes = sin cuellos de botella?", t, wt("k05", "intuición"), 768);
+  });
+}
+function sceneConj(t) {
+  const a = st("k06") - 0.2, b = (has("x5") ? en("x5") : en("k07")) + 0.3; const A = win(t, a, b); if (A <= 0) return;
+  const t1 = st("k07") - 0.1;
+  title(t < t1 ? "La conjetura |KLS" : "En cualquier |dimensión", t, t < t1 ? a : t1, t < t1 ? t1 : b);
+  withA(A, () => {
+    if (t < t1) {
+      panel(22, 170, 496, 400);
+      const cx = 270, cy = 370, sc = 120;
+      forma(HUEVO, cx, cy, sc, { fill: "rgba(47,224,168,.12)", stroke: COL.teal });
+      const k1 = clamp((t - wt("k06", "posible") + 0.6) / 0.8);
+      if (k1 > 0) { ctx.beginPath(); const N = Math.max(1, Math.floor(60 * k1)); for (let i = 0; i <= N; i++) { const u = -1 + i / 30; const y = u * 0.98, xr = 1.75 * Math.sqrt(Math.max(0, 1 - y * y)); const x = Math.max(-xr, Math.min(xr, 0.35 * Math.sin(u * 4.2) + 0.2)); i ? ctx.lineTo(cx + x * sc, cy - y * sc) : ctx.moveTo(cx + x * sc, cy - y * sc); } ctx.strokeStyle = COL.orange; ctx.lineWidth = 5; ctx.setLineDash([9, 7]); ctx.stroke(); ctx.setLineDash([]); }
+      if (t > wt("k06", "recto") - 0.3) cutLine(HUEVO, cx, cy, sc, Math.PI / 2 + 1e-4, COL.teal, 6);
+      withA(k1, () => text("el mejor corte posible", 500, 205, 20, COL.orange, { align: "right" }));
+      withA(clamp((t - wt("k06", "recto") + 0.3) / 0.4), () => text("el mejor corte recto", 40, 555, 20, COL.teal));
+      popIn(t, wt("k06", "nunca"), () => { rr(30, 600, 480, 110, 16); ctx.fillStyle = "#0b0e1d"; ctx.fill(); text("NUNCA ES MUCHO MEJOR", 270, 645, 34, COL.ink, { align: "center" }); text("como mucho, por una constante fija", 270, 685, 22, COL.teal, { align: "center", w: 600, cond: false }); }, { cy: 650, sc: 0.6 });
+      withA(clamp((t - st("k06")) / 0.5), () => text("KLS = Kannan, Lovász y Simonovits", 270, 752, 16, COL.muted, { align: "center", w: 600, cond: false }));
+      sticker("basta probar cortes rectos", 270, 240, 30, COL.teal, t, wt("x3", "basta"), -3, "#06281d");
+    } else {
+      const dims = ["3", "1.000", "1.000.000"];
+      dims.forEach((d, i) => popIn(t, st("k07") + 0.5 + i * 0.6, () => { rr(40, 200 + i * 120, 460, 100, 18); ctx.fillStyle = COL.panel; ctx.fill(); text(d, 70, 268 + i * 120, 56, COL.ink); text("dimensiones", 480, 264 + i * 120, 22, COL.muted, { align: "right", w: 600, cond: false }); }, { cy: 250 + i * 120, sc: 0.7 }));
+      if (t < st("x5") - 0.1) sticker("la intuición falla", 270, 620, 40, COL.orange, t, wt("k07", "falla"), -3);
+      popIn(t, wt("x5", "fiables") - 0.3, () => { rr(40, 580, 460, 110, 16); ctx.fillStyle = COL.teal; ctx.fill(); text("CÁLCULOS FIABLES", 270, 628, 40, "#06281d", { align: "center" }); text("y rápidos, en cualquier dimensión", 270, 668, 22, "#06281d", { align: "center", w: 700, cond: false }); }, { cy: 630, sc: 0.6 });
+    }
+  });
+}
+const MARGEN = [n => Math.sqrt(n), n => Math.pow(n, 0.25), n => Math.sqrt(Math.log(n)), n => Math.pow(Math.log(n), 0.25), () => 1];
+function sceneMargin(t) {
+  const a = st("k08") - 0.2, b = en("k09") + 0.3; const A = win(t, a, b); if (A <= 0) return;
+  const t1 = st("k09") - 0.1;
+  title(t < t1 ? "El |margen" : "Margen |constante", t, t < t1 ? a : t1, t < t1 ? t1 : b);
+  withA(A, () => {
+    panel(22, 165, 496, 430);
+    const B = { x: 60, y: 215, w: 430, h: 320 };
+    const lx = v => B.x + (v - 0.3) / (6 - 0.3) * B.w, ly = v => B.y + B.h - Math.log10(v) / 3 * B.h;
+    ctx.strokeStyle = COL.line; ctx.lineWidth = 1;
+    [1, 10, 100, 1000].forEach(v => { ctx.beginPath(); ctx.moveTo(B.x, ly(v)); ctx.lineTo(B.x + B.w, ly(v)); ctx.stroke(); });
+    text("pocas", B.x, B.y + B.h + 28, 16, COL.muted, { w: 600, cond: false }); text("muchísimas dimensiones →", B.x + B.w, B.y + B.h + 28, 16, COL.muted, { align: "right", w: 600, cond: false });
+    text("margen que deja cada prueba", 40, B.y - 16, 16, COL.muted, { w: 600, cond: false });
+    const tk = [st("k08") + 1.0, wt("k08", "dimensiones"), wt("k08", "pequeño") - 0.4, wt("k08", "crecía") + 0.2, wt("k09", "constante")];
+    MARGEN.forEach((f, i) => {
+      const k = eo((t - tk[i]) / 1.0); if (k <= 0) return; const viejo = i < 4 && t > tk[i + 1];
+      const xm = 0.3 + (6 - 0.3) * k; ctx.beginPath();
+      for (let e = 0.3; e <= xm + 1e-9; e += 0.01) { const y = Math.max(1, f(Math.pow(10, e))); e === 0.3 ? ctx.moveTo(lx(e), ly(Math.min(1000, y))) : ctx.lineTo(lx(e), ly(Math.min(1000, y))); }
+      ctx.strokeStyle = i === 4 ? COL.teal : viejo ? "rgba(255,122,61,.28)" : COL.orange; ctx.lineWidth = i === 4 ? 6 : 3; ctx.stroke();
+    });
+    if (t < (has("x4") ? st("x4") - 0.1 : t1)) sticker("pero crece", 330, 300, 38, COL.orange, t, wt("k08", "crecía"), -4);
+    if (has("x4") && t < t1) popIn(t, wt("x4", "millón") - 0.2, () => { rr(70, 250, 400, 120, 16); ctx.fillStyle = "#0b0e1d"; ctx.fill(); text("1.000.000 dimensiones", 270, 297, 26, COL.ink, { align: "center" }); text("margen √n = 1.000", 270, 345, 40, COL.orange, { align: "center" }); }, { cy: 310, sc: 0.6 });
+    popIn(t, wt("k09", "nunca"), () => { rr(40, 620, 460, 110, 16); ctx.fillStyle = COL.teal; ctx.fill(); text("NO CRECE NUNCA", 270, 667, 40, "#06281d", { align: "center" }); text("LA CONJETURA ES CIERTA", 270, 710, 30, "#06281d", { align: "center" }); }, { cy: 675, sc: 0.6 });
+  });
+}
+// árbol de caminos explorados (semilla fija)
+const ARBOL = (() => { const r = rng(5), nodos = [{ x: 270, y: 240, p: -1, d: 0, ok: true }]; let capa = [0];
+  for (let d = 1; d <= 5; d++) { const nueva = []; capa.forEach(i => { const hijos = d === 1 ? 5 : (nodos[i].ok ? 5 : 0); for (let h = 0; h < hijos; h++) { nodos.push({ p: i, d, ok: false }); nueva.push(nodos.length - 1); } });
+    nueva.forEach((i, k) => { nodos[i].x = 34 + (k + 0.5) * 472 / nueva.length; nodos[i].y = 240 + d * 82; });
+    const elegidos = new Set(); const nOk = d === 5 ? 1 : 2; while (elegidos.size < Math.min(nOk, nueva.length)) elegidos.add(nueva[Math.floor(r() * nueva.length)]);
+    elegidos.forEach(i => nodos[i].ok = true); capa = nueva; }
+  const fin = nodos.findIndex(n => n.d === 5 && n.ok); const gana = new Set(); for (let i = fin; i >= 0; i = nodos[i].p) gana.add(i);
+  return { nodos, gana };
+})();
+function sceneAI(t) {
+  const a = st("k10") - 0.2, b = (has("k11") ? en("k11") : en("k10")) + 0.3; const A = win(t, a, b); if (A <= 0) return;
+  const t1 = st("k11") - 0.1;
+  title(t < t1 ? "Personas |+ IA" : "Una segunda |prueba", t, t < t1 ? a : t1, t < t1 ? t1 : b);
+  withA(A, () => {
+    if (t < t1) {
+      const { nodos, gana } = ARBOL; const t0 = wt("k10", "exploró") - 0.3, tp = wt("k10", "eligieron"), tv = wt("k10", "comprobaron");
+      withA(clamp((t - st("k10")) / 0.4) * (1 - clamp((t - t0) / 0.4)), () => { text("DOS INVESTIGADORES", 270, 400, 52, COL.ink, { align: "center" }); text("+ AGENTES DE IA", 270, 470, 52, COL.blue, { align: "center" }); });
+      if (t < t0) return;
+      nodos.forEach((n, i) => { if (n.p < 0) return; const k = clamp((t - t0 - (n.d - 1) * 0.35 - (i % 7) * 0.03) / 0.3); if (k <= 0) return; const P = nodos[n.p];
+        const poda = !n.ok && t > tp + n.d * 0.12, g = gana.has(i) && t > tv;
+        ctx.strokeStyle = g ? COL.teal : poda ? "rgba(255,77,94,.25)" : "rgba(79,156,255,.6)"; ctx.lineWidth = g ? 4 : 1.5; ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(lerp(P.x, n.x, k), lerp(P.y, n.y, k)); ctx.stroke();
+        if (k >= 1) dot(n.x, n.y, g ? 7 : 4, g ? COL.teal : poda ? "rgba(255,77,94,.45)" : COL.blue); });
+      dot(270, 240, 8, COL.ink); text("el problema", 270, 222, 16, COL.muted, { align: "center", w: 600, cond: false });
+      withA(clamp((t - tv) / 0.4), () => text("PRUEBA", nodos[[...gana].find(i => nodos[i].d === 5)].x, 680, 18, COL.teal, { align: "center" }));
+      rr(40, 700, 220, 60, 12); ctx.fillStyle = "#0b0e1d"; ctx.fill(); text("IA: explora", 56, 724, 16, COL.blue, { w: 700 }); text("+100 caminos", 56, 750, 22, COL.ink);
+      withA(clamp((t - tp) / 0.4), () => { rr(280, 700, 220, 60, 12); ctx.fillStyle = "#0b0e1d"; ctx.fill(); text("PERSONAS: deciden", 296, 724, 16, COL.teal, { w: 700 }); text("eligen y comprueban", 296, 750, 22, COL.ink); });
+    } else {
+      popIn(t, st("k11") + 0.1, () => { rr(40, 200, 460, 110, 18); ctx.fillStyle = COL.panel; ctx.fill(); text("PRUEBA 1", 66, 248, 34, COL.teal); text("Zhang y Song, dirigiendo agentes de IA", 66, 282, 18, COL.muted, { w: 600, cond: false }); }, { cy: 255, sc: 0.7 });
+      popIn(t, wt("k11", "segunda"), () => { rr(40, 330, 460, 110, 18); ctx.fillStyle = COL.panel; ctx.fill(); text("PRUEBA 2", 66, 378, 34, COL.teal); text("otro equipo, a partir de la misma idea", 66, 412, 18, COL.muted, { w: 600, cond: false }); }, { cy: 385, sc: 0.7 });
+      popIn(t, wt("k11", "chatgpt") - 0.4, () => { rr(40, 470, 460, 170, 18); ctx.fillStyle = "#0b0e1d"; ctx.fill(); ctx.strokeStyle = COL.orange; ctx.lineWidth = 3; ctx.stroke();
+        text("“", 58, 540, 90, COL.orange, { serif: true }); text("La mayoría de las pruebas", 280, 535, 30, COL.ink, { align: "center" }); text("las encontró ChatGPT", 280, 580, 34, COL.orange, { align: "center" }); }, { cy: 555, sc: 0.6 });
+    }
+  });
+}
+function sceneEnd(t) {
+  const a = st("k12") - 0.2, b = has("c31") ? en("k13") + 0.3 : TOTAL + 9; const A = win(t, a, b); if (A <= 0) return;
+  title("Conclusión", t, a, b);
+  withA(A, () => {
+    popIn(t, st("k12") + 0.2, () => { rr(30, 175, 480, 250, 20); ctx.fillStyle = COL.panel; ctx.fill(); text("1", 60, 248, 64, COL.teal);
+      text("En las formas convexas", 110, 225, 30, COL.ink); text("no hay cuellos de", 110, 261, 30, COL.ink); text("botella escondidos", 110, 297, 30, COL.teal);
+      text("Explorarlas a saltos funciona,", 60, 358, 22, COL.ink, { w: 600, cond: false }); text("tengan las dimensiones que tengan.", 60, 390, 22, COL.ink, { w: 600, cond: false }); }, { cy: 300, sc: 0.7 });
+    popIn(t, st("k13") + 0.2, () => { rr(30, 445, 480, 230, 20); ctx.fillStyle = COL.panel; ctx.fill(); text("2", 60, 518, 64, COL.orange);
+      text("La IA ya ayuda en", 110, 495, 30, COL.ink); text("matemáticas de", 110, 531, 30, COL.ink); text("primer nivel", 110, 567, 30, COL.orange);
+      text("Con personas al mando y pendiente", 60, 620, 22, COL.ink, { w: 600, cond: false }); text("de la revisión de los expertos.", 60, 652, 22, COL.ink, { w: 600, cond: false }); }, { cy: 560, sc: 0.7 });
+    if (!has("c31")) withA(clamp((t - en("k13") - 0.2) / 0.5), () => { text(VIDEO ? "Explicación completa: enlace en el perfil" : "Explicación completa en el recorrido interactivo", 270, 720, 20, COL.teal, { align: "center", w: 700, cond: false }); text("Realizado por JAC", 270, 752, 16, COL.muted, { align: "center", w: 700, cond: false }); });
+  });
+}
+
+function sceneCards(t) {
+  TL.filter(L => L.pantalla).forEach(L => {
+    const primero = L === TL[0], ultimo = L === TL[TL.length - 1];
+    const a = L.start - 0.25, b = ultimo ? TOTAL + 9 : L.start + L.dur + 0.3;
+    const A = primero ? Math.min(1, eo((b - t) / 0.35)) : win(t, a, b); if (A <= 0) return;
+    withA(A, () => {
+      const g = ctx.createRadialGradient(270, 400, 30, 270, 400, 380); g.addColorStop(0, "rgba(47,224,168,.16)"); g.addColorStop(1, "rgba(47,224,168,0)"); ctx.fillStyle = g; ctx.fillRect(0, 100, 540, 700);
+      const n_ = L.pantalla.length;
+      L.pantalla.forEach((s, i) => {
+        const sz = s.length > 16 ? 50 : s.length > 11 ? 62 : 84, y = 400 + (i - (n_ - 1) / 2) * 92;
+        const f = () => text(s, 270, y, sz, i === n_ - 1 ? COL.teal : COL.ink, { align: "center" });
+        primero ? f() : popIn(t, L.start + i * 0.18, f, { cy: y - sz / 3, sc: 0.6 });
+      });
+      if (L.sigue) popIn(t, wt(L.id, "parte") - 0.2, () => { rr(150, 610, 240, 70, 35); ctx.fillStyle = COL.orange; ctx.fill(); text("PARTE " + L.sigue + " →", 270, 658, 38, "#fff", { align: "center" }); }, { cy: 645, sc: 0.4 });
+      if (L.id === "c31") withA(clamp((t - en("c31") - 0.1) / 0.5), () => { text(VIDEO ? "Explicación completa: enlace en el perfil" : "Explicación completa en el recorrido interactivo", 270, 640, 20, COL.teal, { align: "center", w: 700, cond: false }); text("Realizado por JAC", 270, 672, 16, COL.muted, { align: "center", w: 700, cond: false }); });
+    });
+  });
+}
+
+/* ---------- fotograma ---------- */
+function render(t) {
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, 540, 960);
+  const g = ctx.createRadialGradient(140 + Math.sin(t / 3) * 60, 300, 20, 140, 300, 520); g.addColorStop(0, "rgba(47,224,168,.10)"); g.addColorStop(1, "rgba(47,224,168,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, 540, 960);
+  if (PARTE) { rr(22, 20, 150, 44, 22); ctx.fillStyle = COL.orange; ctx.fill(); text("PARTE " + PARTE, 97, 51, 26, "#fff", { align: "center" }); text("CONJETURA KLS", 518, 50, 20, COL.muted, { align: "right" }); } else {
+  CAPS.forEach((c, i) => { const w = (496 - 6 * 5) / 7, x = 22 + i * (w + 5); rr(x, 20, w, 22, 5); ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fill();
+    const k = clamp((t - capStart[i]) / (capEnd[i] - capStart[i])); if (k > 0) { ctx.save(); rr(x, 20, w, 22, 5); ctx.clip(); ctx.fillStyle = COL.ink; ctx.fillRect(x, 20, w * k, 22); ctx.restore(); }
+    text(c.toUpperCase(), x + w / 2, 35.5, 10, k > 0.5 ? COL.bg : "rgba(255,255,255,.75)", { align: "center" }); });
+  text("CONJETURA KLS", 22, 72, 13, COL.muted, { w: 600 }); rr(462, 56, 56, 22, 5); ctx.fillStyle = COL.teal; ctx.fill(); text("MATES", 490, 72, 13, "#06281d", { align: "center" }); }
+  sceneCards(t); sceneCutDumbbell(t); sceneWhy(t); sceneConvex(t); sceneConj(t); sceneMargin(t); sceneAI(t); sceneEnd(t);
+  const L = TL.find(x => t >= x.start - 0.05 && t < x.start + x.dur + 0.35);
+  if (L) {
+    let wi = 0; L.words.forEach((w, i) => { if (w.s <= t) wi = i; });
+    const ch = L.chunks.find(c => c.includes(wi)) || L.chunks[0];
+    font(38); let x = 24, y = 820; const sp = 9;
+    ch.forEach(i => { const s = L.words[i].x, w = ctx.measureText(s).width; if (x + w > 516) { x = 24; y += 48; }
+      if (i === wi) { rr(x - 6, y - 34, w + 12, 44, 7); ctx.fillStyle = COL.orange; ctx.fill(); }
+      text(s, x, y, 38, i > wi ? "rgba(243,239,230,.4)" : "#fff"); font(38); x += w + sp + 6; });
+  }
+  text("Realizado por JAC · Basado en «La conjetura KLS, paso a paso»", 270, 936, 11, "rgba(154,163,192,.85)", { align: "center", w: 500, cond: false });
+}
+
+/* ---------- escalado ---------- */
+const stage = $("stage");
+function fit() { const s = VIDEO ? 1 : Math.min(innerWidth / 540, innerHeight / 960); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener("resize", fit); fit();
+
+if (VIDEO) {
+  ["ctl", "play", "tapl", "tapr", "end"].forEach(id => $(id).style.display = "none");
+  window.__total = TOTAL; window.__seek = x => render(x);
+  Promise.all([document.fonts.load('800 40px "Archivo"'), document.fonts.load('italic 600 40px "Newsreader"')]).then(() => document.fonts.ready).then(() => { render(0); window.__ready = true; });
+  return;
+}
+
+/* ---------- reproductor web ---------- */
+const au = new Audio("audio.mp3"); au.preload = "auto";
+let t = 0, playing = false, last = performance.now(), clock = false;
+const pp = $("b-pp"), snd = $("b-snd");
+const setPP = () => { pp.textContent = playing ? "❚❚" : "▶"; pp.setAttribute("aria-label", playing ? "Pausa" : "Seguir"); };
+const seek = x => { t = clamp(x, 0, TOTAL); try { au.currentTime = t; } catch (e) {} };
+function play() { if (t >= TOTAL - 0.05) seek(0); playing = true; $("play").hidden = true; au.play().then(() => { clock = false; }).catch(() => { clock = true; }); setPP(); }
+function pause() { playing = false; au.pause(); setPP(); }
+function tick(now) {
+  if (playing) { if (!clock && !au.paused && au.readyState > 2) t = au.currentTime; else t += (now - last) / 1000; if (t >= TOTAL) { t = TOTAL; pause(); } }
+  last = now; $("end").hidden = t < en("k13"); render(t); requestAnimationFrame(tick);
+}
+const starts = TL.map(x => x.start);
+const next = () => { const n = starts.find(s => s > t + 0.1); seek(n === undefined ? TOTAL - 0.01 : n - 0.05); if (!playing) play(); };
+const prev = () => { const cur = starts.filter(s => s <= t + 0.05); let p = cur.pop() || 0; if (t - p < 1.2) p = cur.pop() || 0; seek(Math.max(0, p - 0.05)); };
+$("b-go").addEventListener("click", play);
+pp.addEventListener("click", () => playing ? pause() : play());
+snd.addEventListener("click", () => { au.muted = !au.muted; snd.textContent = au.muted ? "🔇" : "🔊"; snd.setAttribute("aria-label", au.muted ? "Activar sonido" : "Quitar sonido"); });
+$("tapr").addEventListener("click", next); $("tapl").addEventListener("click", prev);
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight") next(); else if (e.key === "ArrowLeft") prev(); else if (e.key === " ") { e.preventDefault(); playing ? pause() : play(); } });
+setPP(); document.fonts.ready.then(() => requestAnimationFrame(tick));
+})();
+
+</script>
