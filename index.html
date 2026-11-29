@@ -224,19 +224,52 @@ details.razon canvas{margin-top:8px}
 @media (max-width:440px){.ctrl{flex-wrap:wrap}.ctrl label{min-width:0;flex-basis:100%}.ctrl input[type=range]{min-width:0}}
 details.mas{margin:8px 0 4px}details.mas .paso{margin:8px 0 0}
 section{padding-top:22px}
+
+/* tipografía compacta (estilo de los exámenes del San Jorge: Calibri y fórmulas en Times cursiva azul) */
+body{font-size:15px;line-height:1.45}
+header{padding-top:22px}
+h1{font-size:25px;margin:0 0 4px}h2{font-size:19px;margin:0 0 4px;line-height:1.25}h3{font-size:15.5px;margin:10px 0 4px}
+.lead{font-size:15.5px;margin:0}
+.autor{font-size:13px;color:var(--muted);margin:2px 0 8px}
+p{margin:6px 0}
+section{padding:16px 0 6px}
+.num{font-size:11.5px;margin-bottom:0}
+.paso{gap:16px;padding:12px;margin:10px 0}
+.clave{font-size:14.5px;padding:8px 12px;margin:4px 0 8px}
+.def{font-size:14.5px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--math,#1f3a8a);border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.def .t{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accentink);margin-bottom:2px}
+.stat{padding:6px 10px}.stat .v,.paso .txt .stat .v{font-size:21px}.stat .l{font-size:12px}
+.que{font-size:13.5px}
+.fuerza li,.glosa,.caja,.conc1{font-size:14.5px}
+.fuerza li{margin:5px 0}
+.glosa dl{gap:2px 12px}
+.conc1{padding:10px 14px}
+.cadena a{font-size:13px;padding:3px 10px 3px 5px}
+nav a{font-size:12px;padding:4px 10px}
+.yq{font-size:13.5px;margin:6px 0 10px}
+.refs{font-size:13.5px;padding-left:22px}.refs li{margin:3px 0}
+.steps li{padding-bottom:10px}
+/* escala única: texto 15 px · secundario 13 px · títulos 24/18 px · cifras 20 px; interlineado 1,45 */
+body,p,.lead,.conc1,.glosa,.glosa dt,.glosa dd,.clave,.def,.fuerza li,.paso .txt p,.caja,.caja li,.steps .why,.steps b.t,details summary,.note,ul,ol,li,table,td,th{font-size:15px;line-height:1.45}
+.autor,.que,.legend,.legend span,.stat .l,.yq,.refs li,.cadena a,nav a,.sub,.num,.def .t,.clave b,.conc1 .t,.glosa .t,.fuerza .t,.gt-tit,.gt-tit small,.gfila{font-size:13px;line-height:1.4}
+h1{font-size:24px}h2{font-size:18px}h3{font-size:15px}
+.stat .v,.paso .txt .stat .v{font-size:20px;line-height:1.3}
+td.f,.m{font-size:15px}
+button,.ctrl label,.ctrl output,small,.gfila small{font-size:13px}
 </style>
 </head>
 <body>
 <header>
 <h1>La conjetura KLS, paso a paso</h1>
-<p class="lead">Qué hace un ordenador cuando un cálculo no tiene fórmula, qué lo puede atascar sin que se dé cuenta, y qué se ha demostrado en 2026.</p>
+<p class="lead">Muestreo aleatorio, cuellos de botella y convexidad en alta dimensión: qué hace un ordenador cuando un cálculo no tiene fórmula, qué lo puede atascar sin que se dé cuenta y qué se demostró en octubre de 2026.</p>
+<p class="autor">Nota de divulgación · Realizado por JAC · Noviembre de 2026</p>
 <div class="card" style="margin:10px 0 0">
 <canvas class="cv" id="cHero" height="240" aria-label="Puntos que saltan al azar dentro de unas pesas y dentro de un huevo"></canvas>
-<div class="legend"><span><i class="dot" style="background:var(--blue)"></i>en la mitad izquierda</span><span><i class="dot" style="background:var(--orange)"></i>ya en la mitad derecha</span><span><b>Qué ves:</b> cada punto es una combinación válida de 2 datos, y cada salto, un pequeño cambio al azar de los dos. Mismos saltos en dos conjuntos de combinaciones: a la izquierda, dos grupos unidos por muy pocas combinaciones (un paso estrecho), y casi nadie pasa al otro lado; a la derecha, sin rincones, enseguida hay apuntes por todas partes. De eso va todo.</span></div>
+<div class="legend"><span><i class="dot" style="background:var(--blue)"></i>en la mitad izquierda</span><span><i class="dot" style="background:var(--orange)"></i>ya en la mitad derecha</span></div><p class="que"><b>Figura 1.</b> cada punto es una combinación válida de 2 datos, y cada salto, un pequeño cambio al azar de los dos. Mismos saltos en dos conjuntos de combinaciones: a la izquierda, dos grupos unidos por muy pocas combinaciones (un paso estrecho), y casi nadie pasa al otro lado; a la derecha, sin rincones, enseguida hay apuntes por todas partes. De eso va todo.</p>
 <div class="btns"><button id="h-go">❚❚ Pausa</button></div>
 </div>
-<div class="conc1"><b class="t">En una frase</b>Cuando un cálculo no tiene fórmula, el ordenador lo estima <b>saltando al azar entre las combinaciones válidas</b> de los datos y apuntando por dónde pasa. Solo funciona si no hay <b>pasos estrechos</b>: dos grupos de combinaciones que casi ningún salto logra cruzar. La conjetura KLS dice que, si las combinaciones válidas <b>no tienen rincones</b> (la mezcla de dos válidas es válida) y no están estiradas, nunca esconden un paso estrecho, tengan los datos que tengan. Propuesta en 1995, demostrada en 2026 con personas dirigiendo agentes de IA. <a href="#idea-fuerza" style="color:inherit;font-weight:700">La idea fuerza, en 5 pasos →</a></div>
-<div class="glosa"><b class="t">Las palabras clave, siempre dentro del ordenador</b>
+<div class="conc1"><b class="t">Resumen</b>Cuando un cálculo no tiene fórmula, el ordenador lo estima <b>saltando al azar entre las combinaciones válidas</b> de los datos y apuntando por dónde pasa. Solo funciona si no hay <b>pasos estrechos</b>: dos grupos de combinaciones que casi ningún salto logra cruzar. La conjetura KLS dice que, si las combinaciones válidas <b>no tienen rincones</b> (la mezcla de dos válidas es válida) y no están estiradas, nunca esconden un paso estrecho, tengan los datos que tengan. Propuesta en 1995, demostrada en 2026 con personas dirigiendo agentes de IA. <a href="#idea-fuerza" style="color:inherit;font-weight:700">La idea fuerza, en 5 pasos →</a></div>
+<div class="glosa"><b class="t">Notación y definiciones</b>
 <dl>
 <dt>Combinación</dt><dd>Un valor para cada dato del problema (por ejemplo, gramos de pan y gramos de queso). Con <span class="m">n</span> datos, una combinación es una lista de <span class="m">n</span> números.</dd>
 <dt>Combinaciones válidas («la forma»)</dt><dd>Las que cumplen las reglas del problema. Dibujadas, ocupan una zona: eso es lo que llamamos «forma». Con <span class="m">n</span> datos, la zona tiene <span class="m">n</span> dimensiones.</dd>
@@ -244,8 +277,8 @@ section{padding-top:22px}
 <dt>Paso estrecho</dt><dd>Poder partir las combinaciones válidas en dos grupos grandes con una frontera tan pequeña que casi ningún salto la cruza.</dd>
 <dt>Sin rincones (convexa)</dt><dd>Si dos combinaciones son válidas, cualquier mezcla entre ellas también lo es.</dd>
 </dl></div>
-<p class="sub" style="margin:12px 0 4px"><b>El argumento en 9 pasos</b> (pulsa cualquiera):</p>
-<ol class="cadena"><li><a href="#s0">Combinaciones válidas</a></li><li><a href="#s1">Muestrear a saltos</a></li><li><a href="#s2">Por qué no al azar desde fuera</a></li><li><a href="#s3">Paso estrecho</a></li><li><a href="#s4">Sin rincones</a></li><li><a href="#s5">La división escondida</a></li><li><a href="#s6">31 años con un margen</a></li><li><a href="#s7">Resuelta con IA</a></li><li><a href="#s8">Qué cambia</a></li></ol>
+<p class="sub" style="margin:10px 0 4px"><b>Índice</b> (el argumento, en orden):</p>
+<ol class="cadena"><li><a href="#s0">Planteamiento</a></li><li><a href="#s1">Inferencia por muestreo</a></li><li><a href="#s2">Maldición de la dimensión</a></li><li><a href="#s3">Cuellos de botella</a></li><li><a href="#s4">Convexidad</a></li><li><a href="#s5">Conjetura KLS</a></li><li><a href="#s6">Cotas y margen</a></li><li><a href="#s7">Demostración de 2026</a></li><li><a href="#s8">Consecuencias</a></li></ol>
 <p class="sub"><a href="video/">Versión animada con voz →</a></p>
 </header>
 <nav><div class="in" id="menu">
@@ -253,9 +286,10 @@ section{padding-top:22px}
 </div></nav>
 <main>
 <section id="s0">
-<span class="num">1 · Combinaciones válidas</span>
-<h2>El punto de partida: combinaciones de datos que cumplen unas reglas</h2>
-<div class="clave"><b>Idea</b> Muchos problemas de ordenador son así: hay unos datos, unas reglas, y la pregunta es sobre todas las combinaciones que cumplen esas reglas.</div>
+<span class="num">Sección 1</span>
+<h2>1. Planteamiento: el conjunto de combinaciones válidas</h2>
+<div class="clave"><b>En resumen</b> Muchos problemas de ordenador son así: hay unos datos, unas reglas, y la pregunta es sobre todas las combinaciones que cumplen esas reglas.</div>
+<div class="def"><b class="t">Definición 1 (conjunto factible)</b>Con <span class="m">n</span> datos, el conjunto de combinaciones válidas es <span class="m">K = {x ∈ ℝⁿ : x cumple las reglas}</span>. En el ejemplo, con <span class="m">p</span> gramos de pan y <span class="m">q</span> de queso: <span class="m">K = {(p, q) : 2,65p + 4q ≤ 900; 0,09p + 0,25q ≥ 30; 0 ≤ p ≤ 300; 0 ≤ q ≤ 200}</span>. Al ordenador solo se le permite preguntar si un punto <span class="m">x</span> pertenece a <span class="m">K</span> (un «oráculo de pertenencia»).</div>
 <div class="paso">
 <div class="vis"><canvas class="cv" id="cDieta" height="260"></canvas>
 <div class="btns"><button id="d-ver" class="on">Ocultar la forma</button><button id="d-go">▶ Explorar a saltos</button><button id="d-reset">Reiniciar</button></div></div>
@@ -263,16 +297,17 @@ section{padding-top:22px}
 <p>Ejemplo con 2 datos: gramos de pan y gramos de queso, con dos reglas (como mucho 900 calorías, al menos 30 g de proteína). Cada combinación es un punto; las válidas ocupan una zona. Pregunta: ¿qué parte de las combinaciones válidas lleva más pan que queso?</p>
 <p>No hay fórmula, y el ordenador tampoco «ve» la zona: lo único que sabe hacer es <b>coger una combinación y comprobar las reglas</b>. Un problema real tiene cientos o miles de datos, y entonces la zona tiene miles de dimensiones.</p>
 <div class="grid"><div class="stat"><div class="l">Combinaciones probadas</div><div class="v" id="d-n">0</div></div><div class="stat"><div class="l">Cumplen las reglas</div><div class="v" id="d-ok">0</div></div></div>
-<p class="que"><b>Qué ves:</b> oculta la zona y pulsa «Explorar a saltos». Así trabaja el ordenador: verde si la combinación cumple las reglas, rojo si no.</p>
+<p class="que"><b>Figura 2.</b> oculta la zona y pulsa «Explorar a saltos». Así trabaja el ordenador: verde si la combinación cumple las reglas, rojo si no.</p>
 </div>
 </div>
 <p class="yq">¿Cómo responde, entonces, a la pregunta? <a href="#s1">Seguir →</a></p>
 </section>
 
 <section id="s1">
-<span class="num">2 · Muestrear a saltos</span>
-<h2>Cómo infiere la respuesta: saltando entre combinaciones y contando</h2>
-<div class="clave"><b>Idea</b> El ordenador no calcula la respuesta: la infiere de una muestra. Salta al azar entre combinaciones válidas, apunta y cuenta, como en una encuesta. La inferencia es buena si los apuntes acaban repartidos por igual, y las matemáticas le dicen cuántos saltos hacen falta para eso.</div>
+<span class="num">Sección 2</span>
+<h2>2. Inferencia por muestreo: cadenas de saltos aleatorios</h2>
+<div class="clave"><b>En resumen</b> El ordenador no calcula la respuesta: la infiere de una muestra. Salta al azar entre combinaciones válidas, apunta y cuenta, como en una encuesta. La inferencia es buena si los apuntes acaban repartidos por igual, y las matemáticas le dicen cuántos saltos hacen falta para eso.</div>
+<div class="def"><b class="t">Estimador por muestreo</b>Para estimar qué fracción de <span class="m">K</span> cumple una propiedad <span class="m">A</span>, se usa <span class="m">p̂ = (1/N) · Σₜ 1[xₜ ∈ A]</span>, donde <span class="m">x₁, …, x_N</span> son las combinaciones visitadas por la cadena de saltos. La estimación es fiable cuando la cadena se ha <b>mezclado</b>: la distribución de <span class="m">xₜ</span> está cerca de la uniforme en <span class="m">K</span>.</div>
 <div class="paso">
 <div class="vis">
 <canvas class="cv" id="cHist" height="270"></canvas>
@@ -283,16 +318,17 @@ section{padding-top:22px}
 <p>Cada salto cambia un poco todos los números al azar. Si la nueva combinación cumple las reglas, avanza; si no, se queda donde estaba. Después apunta en qué combinación está. Con muchos apuntes, la parte de ellos que lleva más pan que queso es su estimación de la respuesta.</p>
 <p>Así trabajan muchos programas de estadística, simulación e inteligencia artificial: no ven el conjunto entero, solo los datos que van recogiendo, y de ahí <b>infieren</b> probabilidades, medias o riesgos. La pregunta clave siempre es: ¿cuántos saltos necesito para que mi inferencia sea fiable? Eso no lo sabe el programa: se lo dicen las matemáticas.</p>
 <div class="grid"><div class="stat"><div class="l">Saltos dados</div><div class="v" id="w-n">0</div></div><div class="stat"><div class="l">Error del reparto</div><div class="v" id="w-err">—</div></div></div>
-<p class="que"><b>Qué ves:</b> las combinaciones válidas divididas en franjas. Las barras azules (apuntes en cada franja) se van pareciendo a las negras (tamaño real de la franja): el reparto se iguala y el error baja hacia el 0 %.</p>
+<p class="que"><b>Figura 3.</b> las combinaciones válidas divididas en franjas. Las barras azules (apuntes en cada franja) se van pareciendo a las negras (tamaño real de la franja): el reparto se iguala y el error baja hacia el 0 %.</p>
 </div>
 </div>
 <p class="yq">¿Y no sería más fácil probar combinaciones al azar, sin saltar? <a href="#s2">Seguir →</a></p>
 </section>
 
 <section id="s2">
-<span class="num">3 · Por qué no al azar desde fuera</span>
-<h2>Por qué no se prueban combinaciones al azar sin más</h2>
-<div class="clave"><b>Idea</b> Probar combinaciones cualesquiera y quedarse con las válidas funciona con 2 datos, pero con muchos casi ninguna es válida: hay que moverse por dentro, de válida en válida.</div>
+<span class="num">Sección 3</span>
+<h2>3. La maldición de la dimensión</h2>
+<div class="clave"><b>En resumen</b> Probar combinaciones cualesquiera y quedarse con las válidas funciona con 2 datos, pero con muchos casi ninguna es válida: hay que moverse por dentro, de válida en válida.</div>
+<div class="def"><b class="t">Proporción de aciertos al azar</b>Si <span class="m">K</span> es la bola unidad y se lanzan puntos en el cubo <span class="m">[−1, 1]ⁿ</span>: <span class="m">vol(Bⁿ) / vol([−1,1]ⁿ) = π^(n/2) / (Γ(n/2 + 1) · 2ⁿ)</span>. Para <span class="m">n = 20</span>, ≈ <span class="m">2,5 · 10⁻⁸</span>: 1 acierto de cada 40 millones.</div>
 <div class="paso">
 <div class="vis">
 <canvas class="cv" id="cVol" height="230"></canvas>
@@ -301,7 +337,7 @@ section{padding-top:22px}
 <div class="txt">
 <p>Si los datos pueden tomar cualquier valor dentro de unos límites y las válidas forman una bola, la proporción de combinaciones válidas se desploma al crecer el número de datos. Con 20 datos, solo <b>1 de cada 40 millones</b> de combinaciones al azar cumple las reglas.</p>
 <div class="grid"><div class="stat"><div class="l">Combinaciones válidas</div><div class="v" id="v-r">—</div></div><div class="stat"><div class="l">Pruebas por cada acierto</div><div class="v" id="v-1">—</div></div></div>
-<p class="que"><b>Qué ves:</b> sube el número de datos (dimensiones) y mira cómo se desploman los aciertos.</p>
+<p class="que"><b>Figura 4.</b> sube el número de datos (dimensiones) y mira cómo se desploman los aciertos.</p>
 </div>
 </div>
 <details class="razon mas"><summary>Ver más: con 2 datos sí funciona (así se calcula π)</summary>
@@ -321,9 +357,10 @@ section{padding-top:22px}
 </section>
 
 <section id="s3">
-<span class="num">4 · Paso estrecho</span>
-<h2>El peligro: un paso estrecho entre dos grupos de combinaciones</h2>
-<div class="clave"><b>Idea</b> Si las combinaciones válidas forman dos grupos grandes unidos por muy pocas combinaciones, los saltos casi nunca pasan de un grupo al otro: los apuntes se quedan en un lado, el resultado sale mal y el ordenador no tiene forma de saberlo.</div>
+<span class="num">Sección 4</span>
+<h2>4. Cuellos de botella y constante de Cheeger</h2>
+<div class="clave"><b>En resumen</b> Si las combinaciones válidas forman dos grupos grandes unidos por muy pocas combinaciones, los saltos casi nunca pasan de un grupo al otro: los apuntes se quedan en un lado, el resultado sale mal y el ordenador no tiene forma de saberlo.</div>
+<div class="def"><b class="t">Definición 2 (constante de Cheeger)</b><span class="m">h(K) = ínf_S  área(∂S) / mín(vol S, vol(K ∖ S))</span>, donde <span class="m">S</span> recorre todas las formas de partir <span class="m">K</span> en dos y <span class="m">∂S</span> es la frontera de la partición dentro de <span class="m">K</span>. Un cuello de botella es una <span class="m">h</span> pequeña, y el número de saltos necesario para mezclar crece al disminuir <span class="m">h</span>.</div>
 <div class="paso">
 <div class="vis">
 <canvas class="cv" id="cPaseo" height="200"></canvas>
@@ -335,7 +372,7 @@ section{padding-top:22px}
 <div class="txt">
 <p>Pregunta: ¿qué parte de las combinaciones válidas está a la derecha? La respuesta real es la mitad. Sin paso estrecho, la estimación llega enseguida al 50 %. Con paso estrecho, los apuntes se quedan casi todos en un lado durante muchísimos saltos, y más cuanto más estrecho es el paso.</p>
 <div class="grid"><div class="stat"><div class="l">Saltos</div><div class="v" id="p-n">0</div></div><div class="stat"><div class="l">Con paso estrecho</div><div class="v" id="p-ep" style="color:var(--orange)">—</div></div><div class="stat"><div class="l">Sin paso estrecho</div><div class="v" id="p-eh" style="color:var(--teal)">—</div></div></div>
-<p class="que"><b>Qué ves:</b> la estimación con el número de saltos. La naranja (dos grupos unidos por una franja fina de combinaciones) tarda mucho en llegar al 50 %. Estrecha la franja.</p>
+<p class="que"><b>Figura 5.</b> la estimación con el número de saltos. La naranja (dos grupos unidos por una franja fina de combinaciones) tarda mucho en llegar al 50 %. Estrecha la franja.</p>
 </div>
 </div>
 <details class="razon mas"><summary>Ver más: cuántas veces cruza los saltos un paso estrecho</summary>
@@ -354,9 +391,10 @@ section{padding-top:22px}
 </section>
 
 <section id="s4">
-<span class="num">5 · Sin rincones</span>
-<h2>Sin rincones: la mezcla de dos combinaciones válidas también es válida</h2>
-<div class="clave"><b>Idea</b> Las combinaciones válidas no tienen rincones (son convexas) si, al mezclar dos válidas, el resultado también lo es. Entonces no puede haber un cuello a la vista.</div>
+<span class="num">Sección 5</span>
+<h2>5. Convexidad: conjuntos sin rincones</h2>
+<div class="clave"><b>En resumen</b> Las combinaciones válidas no tienen rincones (son convexas) si, al mezclar dos válidas, el resultado también lo es. Entonces no puede haber un cuello a la vista.</div>
+<div class="def"><b class="t">Definición 3 (convexidad)</b><span class="m">K</span> es convexo si para todo <span class="m">x, y ∈ K</span> y todo <span class="m">λ ∈ [0, 1]</span> se cumple <span class="m">λx + (1 − λ)y ∈ K</span>. Cada regla lineal <span class="m">a·x ≤ b</span> define un semiespacio, que es convexo, y la intersección de convexos es convexa: por eso las reglas de sumas con topes siempre dan conjuntos sin rincones.</div>
 <div class="paso">
 <div class="vis">
 <canvas class="cv" id="cConvexa" height="240"></canvas>
@@ -367,16 +405,17 @@ section{padding-top:22px}
 <p>Mezclar dos combinaciones es ir de una a otra en línea recta: cada punto de esa línea es una mezcla. Si toda la línea cumple las reglas, no hay rincones.</p>
 <p>Pasa siempre con las reglas de <b>sumas con topes</b>: «no más de…» o «al menos…», donde cada unidad de cada dato cuenta siempre lo mismo (cada gramo de pan aporta las mismas calorías). Son muy frecuentes en planificación, logística, dietas o estadística. Ojo: un rincón es un hueco hacia dentro; las esquinas hacia fuera (como las de un hexágono) no rompen nada.</p>
 <p class="que" id="x-msg"></p>
-<p class="que"><b>Qué ves:</b> elige dos combinaciones válidas (arrastra los puntos). Verde: todas sus mezclas son válidas. Rojo: alguna mezcla se sale de las reglas.</p>
+<p class="que"><b>Figura 6.</b> elige dos combinaciones válidas (arrastra los puntos). Verde: todas sus mezclas son válidas. Rojo: alguna mezcla se sale de las reglas.</p>
 </div>
 </div>
 <p class="yq">Sin rincones no hay cuellos a la vista. Pero ¿y escondidos? <a href="#s5">Seguir →</a></p>
 </section>
 
 <section id="s5">
-<span class="num">6 · La división escondida</span>
-<h2>La idea fuerza: ¿puede haber una división escondida?</h2>
-<div class="clave"><b>Idea</b> El peligro de verdad sería una frontera retorcida que parta las combinaciones válidas en dos grupos grandes y que casi ningún salto cruce. La conjetura KLS dice que, sin rincones, eso no existe.</div>
+<span class="num">Sección 6</span>
+<h2>6. La conjetura KLS: no hay divisiones escondidas</h2>
+<div class="clave"><b>En resumen</b> El peligro de verdad sería una frontera retorcida que parta las combinaciones válidas en dos grupos grandes y que casi ningún salto cruce. La conjetura KLS dice que, sin rincones, eso no existe.</div>
+<div class="def"><b class="t">Conjetura de Kannan, Lovász y Simonovits (1995)</b>Sea <span class="m">ψₙ = sup 1/h(μ)</span>, tomado sobre todas las distribuciones log-cóncavas isótropas <span class="m">μ</span> de <span class="m">ℝⁿ</span> (las uniformes sobre convexos son un caso particular). <b>Enunciado:</b> existe una constante universal <span class="m">C</span> tal que <span class="m">ψₙ ≤ C</span> para todo <span class="m">n</span>. Equivalente: salvo un factor universal, la frontera mínima se alcanza con un hiperplano.</div>
 <div class="fuerza" id="idea-fuerza"><b class="t">La idea fuerza: la división escondida</b>
 <ol>
 <li><b>Lo que hace el ordenador.</b> Tiene unas reglas que dicen qué combinaciones de <span class="m">n</span> números son válidas. En cada salto cambia un poco todos los números al azar, comprueba las reglas, avanza si se cumplen o se queda donde está, y apunta. El resultado solo vale si los apuntes acaban repartidos por igual por todas las combinaciones válidas.</li>
@@ -396,7 +435,7 @@ section{padding-top:22px}
 <div class="txt">
 <p>Las fronteras rectas son fáciles de comprobar: es como probar una regla en todas las inclinaciones. Las retorcidas son infinitas. KLS dice que basta con las rectas. La plantearon en 1995 Kannan, Lovász y Simonovits («KLS»).</p>
 <div class="grid"><div class="stat"><div class="l">Frontera recta más corta</div><div class="v" id="c-min">—</div></div><div class="stat"><div class="l">Cuál</div><div class="v" id="c-cual" style="font-size:20px"></div></div></div>
-<p class="que"><b>Qué ves:</b> tres fronteras rectas que parten las combinaciones válidas en dos mitades, y lo que mide cada una; la más corta, en rojo. Prueba «Huevo muy estirado»: tiene una frontera recta corta solo porque los datos están estirados en una dirección; si se «redondean» antes (en estadística, se estandarizan), desaparece.</p>
+<p class="que"><b>Figura 7.</b> tres fronteras rectas que parten las combinaciones válidas en dos mitades, y lo que mide cada una; la más corta, en rojo. Prueba «Huevo muy estirado»: tiene una frontera recta corta solo porque los datos están estirados en una dirección; si se «redondean» antes (en estadística, se estandarizan), desaparece.</p>
 <details class="razon"><summary>Todas las inclinaciones a la vez</summary><canvas class="cv" id="cBarrido" height="160"></canvas></details>
 </div>
 </div>
@@ -420,9 +459,10 @@ section{padding-top:22px}
 </section>
 
 <section id="s6">
-<span class="num">7 · El margen</span>
-<h2>31 años con un margen: por qué importaba</h2>
-<div class="clave"><b>Idea</b> Solo se sabía demostrarlo «con margen»: en vez de un número fijo, uno que crecía con el número de datos. Y ese margen es el número de saltos que necesita el ordenador para fiarse.</div>
+<span class="num">Sección 7</span>
+<h2>7. Treinta y un años de cotas: el margen</h2>
+<div class="clave"><b>En resumen</b> Solo se sabía demostrarlo «con margen»: en vez de un número fijo, uno que crecía con el número de datos. Y ese margen es el número de saltos que necesita el ordenador para fiarse.</div>
+<div class="def"><b class="t">Cota de mezcla</b>Para el paseo de la bola en posición isótropa y desde un arranque templado, el número de saltos es <span class="m">O*(n² · ψₙ²)</span> (Lee y Vempala). Con <span class="m">ψₙ ≲ √n</span> (1995) eran <span class="m">n³</span>; con <span class="m">ψₙ ≤ C</span> (2026), <span class="m">n²</span>, lo óptimo.</div>
 <div class="paso">
 <div class="vis">
 <canvas class="cv" id="cCarrera" height="260"></canvas>
@@ -433,7 +473,7 @@ section{padding-top:22px}
 <div class="garantia"><div class="gt-tit">Saltos garantizados con <b id="g-n"></b> datos <small>(orientativo, sin constantes; a un millón de saltos por segundo)</small></div><div id="g-tabla"></div></div>
 <p>Con 1.000 datos: frente a la garantía de 1995, de unos <b>17 min a 1 s</b>; frente a la mejor anterior (2023), de unos <b>7 s a 1 s</b>. Lo nuevo es que ya no crece nunca.</p>
 <div class="btns" id="k-togs"></div><div class="btns"><button id="k-todas">Ver todas</button></div>
-<p class="que"><b>Qué ves:</b> cómo crece cada margen con el número de datos (verde, plano: 2026) y lo que cuesta en tiempo. Mueve el deslizador.</p>
+<p class="que"><b>Figura 8.</b> cómo crece cada margen con el número de datos (verde, plano: 2026) y lo que cuesta en tiempo. Mueve el deslizador.</p>
 </div>
 </div>
 <details class="razon mas"><summary>Ver más: de dónde salen las cifras y quién consiguió cada margen</summary>
@@ -453,9 +493,10 @@ section{padding-top:22px}
 </section>
 
 <section id="s7">
-<span class="num">8 · Resuelta con IA</span>
-<h2>Cómo se demostró en octubre de 2026: el experimento</h2>
-<div class="clave"><b>Idea</b> Xinzhi Zhang (Microsoft Research) y Zhao Song lo demostraron trabajando como el propio ordenador: varios agentes de IA probaban caminos en paralelo y las personas, ronda a ronda, descartaban, elegían y comprobaban.</div>
+<span class="num">Sección 8</span>
+<h2>8. La demostración de 2026: método y cronología</h2>
+<div class="clave"><b>En resumen</b> Xinzhi Zhang (Microsoft Research) y Zhao Song lo demostraron trabajando como el propio ordenador: varios agentes de IA probaban caminos en paralelo y las personas, ronda a ronda, descartaban, elegían y comprobaban.</div>
+<div class="def"><b class="t">Esquema de la prueba</b>Una desigualdad recursiva convierte una cota <span class="m">ψ</span> en otra mejor. Iterarla deja errores <span class="m">ε₁, ε₂, …</span>; la versión del 1 de octubre daba <span class="m">ψₙ ≤ C · 4^(log* n)</span>, y la del 4 de octubre prueba que <span class="m">Σ εₖ &lt; ∞</span>, de modo que la cota queda acotada por una constante: <span class="m">ψₙ ≤ C</span>.</div>
 <div class="dos">
 <div class="caja verde"><b>Cómo trabajaron</b><ol style="margin:6px 0 0;padding-left:20px">
 <li><b>Exploración en paralelo:</b> varios agentes de IA probaban ideas distintas a la vez; en total, más de 100 enfoques, muchos con cálculos muy largos.</li>
@@ -488,16 +529,16 @@ section{padding-top:22px}
 <div class="grid"><div class="stat"><div class="l">Caminos probados</div><div class="v" id="a-exp">0</div></div><div class="stat"><div class="l">Descartados</div><div class="v" id="a-desc">0</div></div></div>
 <p class="que"><b>Ahora:</b> <span id="a-fase">—</span></p>
 <p><b>Por qué ahora.</b> En julio de 2026, Letwin había dejado el margen en (log n)<sup>1/4</sup>: crecía muy despacio, pero crecía. Zhang y Song se propusieron mejorarlo buscando un criterio matemático más preciso. Lo encontraron, y con él la pieza que faltaba: una forma de volver a meter cada mejora en el mismo argumento para obtener otra mejor.</p>
-<p class="que"><b>Qué ves:</b> el método de trabajo. En azul, caminos que prueba la IA; en rojo, los que descartan las personas; en verde, el elegido y comprobado.</p>
+<p class="que"><b>Figura 9.</b> el método de trabajo. En azul, caminos que prueba la IA; en rojo, los que descartan las personas; en verde, el elegido y comprobado.</p>
 </div>
 </div>
 <p class="yq">¿Qué cambia? <a href="#s8">Seguir →</a></p>
 </section>
 
 <section id="s8">
-<span class="num">9 · Qué cambia</span>
-<h2>Qué cambia, y a quién le importa</h2>
-<div class="clave"><b>Idea</b> Una garantía: cuando las combinaciones válidas no tienen rincones y no están estiradas, muestrear a saltos es rápido y fiable con cualquier número de datos.</div>
+<span class="num">Sección 9</span>
+<h2>9. Consecuencias y límites</h2>
+<div class="clave"><b>En resumen</b> Una garantía: cuando las combinaciones válidas no tienen rincones y no están estiradas, muestrear a saltos es rápido y fiable con cualquier número de datos.</div>
 <div class="dos">
 <div class="caja verde"><b>Cambia</b><ul>
 <li>Los programas que muestrean a saltos tienen garantizado el mejor ritmo posible (unos n² saltos con n datos, desde un buen punto de partida).</li>
@@ -526,9 +567,9 @@ section{padding-top:22px}
 </section>
 
 <section id="p10">
-<span class="num">Conclusión</span>
-<h2>La conclusión: lo que esto enseña sobre cómo trabaja un ordenador</h2>
-<div class="clave"><b>Idea</b> Un ordenador no entiende los problemas: los explora a ciegas, muy deprisa. Las matemáticas le dicen cuándo puede fiarse de sí mismo. KLS le da esa garantía para una familia enorme de problemas, y se ha demostrado trabajando igual: máquinas explorando y personas decidiendo.</div>
+<span class="num">Sección 10</span>
+<h2>10. Conclusiones: lo que esto enseña sobre cómo trabaja un ordenador</h2>
+<div class="clave"><b>En resumen</b> Un ordenador no entiende los problemas: los explora a ciegas, muy deprisa. Las matemáticas le dicen cuándo puede fiarse de sí mismo. KLS le da esa garantía para una familia enorme de problemas, y se ha demostrado trabajando igual: máquinas explorando y personas decidiendo.</div>
 <ol class="steps">
 <li><b class="t">1. No ve, prueba</b><span class="why">Un ordenador no «mira» el problema ni lo entiende: prueba combinaciones, comprueba reglas y cuenta, a ciegas y a una velocidad enorme. Buena parte de lo que hace, desde estimar un riesgo hasta medir cuánto fiarse de un modelo de IA, es eso: sacar muestras y contar.</span></li>
 <li><b class="t">2. A ciegas, no sabe si se ha equivocado</b><span class="why">Si hay un paso estrecho, sus apuntes se quedan en un grupo de combinaciones y sus números parecen buenos aunque no lo sean. Esa garantía no puede venir de él; tiene que venir de fuera, de las matemáticas.</span></li>
@@ -539,15 +580,20 @@ section{padding-top:22px}
 </section>
 
 <section id="fuentes">
-<span class="num">Fuentes</span>
-<h2>Fuentes</h2>
-<ul class="src">
-<li>Microsoft Research, «Solving a 31-year-old grand challenge in mathematics: the KLS conjecture»: <a href="https://www.microsoft.com/en-us/research/blog/solving-a-31-year-old-grand-challenge-in-mathematics-the-kls-conjecture/" target="_blank" rel="noopener">microsoft.com</a></li>
-<li>Song y Zhang, arXiv 2610.01447: <a href="https://arxiv.org/abs/2610.01447" target="_blank" rel="noopener">arxiv.org</a></li>
-<li>Bizeul, Klartag y Lehec, arXiv 2610.05474: <a href="https://arxiv.org/abs/2610.05474" target="_blank" rel="noopener">arxiv.org</a></li>
-<li>Formalización en Lean 4 (KLS500): <a href="https://github.com/HongruZhao/KLS500" target="_blank" rel="noopener">github.com</a></li>
-</ul>
-<p><a href="video/" style="color:var(--accentink);font-weight:700">Versión animada con voz →</a></p>
+<span class="num">Referencias</span>
+<h2>Referencias</h2>
+<ol class="refs">
+<li>Kannan, R.; Lovász, L.; Simonovits, M. (1995). Isoperimetric problems for convex bodies and a localization lemma. <i>Discrete &amp; Computational Geometry</i>, 13.</li>
+<li>Dyer, M.; Frieze, A.; Kannan, R. (1991). A random polynomial-time algorithm for approximating the volume of convex bodies. <i>Journal of the ACM</i>, 38(1).</li>
+<li>Lee, Y. T.; Vempala, S. (2018). The Kannan-Lovász-Simonovits Conjecture. <a href="https://arxiv.org/abs/1807.03465" target="_blank" rel="noopener">arXiv:1807.03465</a>.</li>
+<li>Klartag, B.; Lehec, J. (2024). Problema de las rebanadas de Bourgain. <a href="https://arxiv.org/abs/2412.15044" target="_blank" rel="noopener">arXiv:2412.15044</a>.</li>
+<li>Letwin, B. (2026). The KLS constant is O(log<sup>1/4</sup> n). <a href="https://arxiv.org/abs/2607.24164" target="_blank" rel="noopener">arXiv:2607.24164</a>.</li>
+<li>Song, Z.; Zhang, X. (2026). An O(1) Bound for the KLS Constant. <a href="https://arxiv.org/abs/2610.01447" target="_blank" rel="noopener">arXiv:2610.01447</a> (v1, 1/10; v2, 4/10).</li>
+<li>Bizeul, P.; Klartag, B.; Lehec, J. (2026). Presenting a proof of the KLS conjecture. <a href="https://arxiv.org/abs/2610.05474" target="_blank" rel="noopener">arXiv:2610.05474</a>.</li>
+<li>Balasubramanian, K.; Kasiviswanathan, S. (2026). <a href="https://arxiv.org/abs/2610.07728" target="_blank" rel="noopener">arXiv:2610.07728</a>.</li>
+<li>Zhang, X. (21/10/2026). Solving a 31-year-old grand challenge in mathematics: the KLS conjecture. <a href="https://www.microsoft.com/en-us/research/blog/solving-a-31-year-old-grand-challenge-in-mathematics-the-kls-conjecture/" target="_blank" rel="noopener">Microsoft Research Blog</a>.</li>
+<li>Formalización en Lean 4 (KLS500). <a href="https://github.com/HongruZhao/KLS500" target="_blank" rel="noopener">github.com/HongruZhao/KLS500</a>.</li>
+</ol>
 </section>
 </main>
 <footer>Realizado por JAC · Datos comprobados en las fuentes originales.</footer>
@@ -846,7 +892,7 @@ function dibDual(cv,S,hLado,hPila){const c=C(),st=cv.clientWidth<380;cv.setAttri
 {const kn=$('k-n');const lstar=v=>{let k=0;while(v>1){v=Math.log(v);k++;}return k;};
  const M=[['Margen √n (el de 1995)',n=>Math.sqrt(n),'#e8573a'],['Margen n¼ (2017)',n=>Math.pow(n,.25),'#e88d3d'],['Margen √(log n) (2023)',n=>Math.sqrt(Math.log(n)),'#b7a83a'],['Sin margen: constante (2026)',()=>1,null]];
  const tiempo=sg=>sg<1?'< 1 s':sg<60?Math.round(sg)+' s':sg<3600?Math.round(sg/60)+' min':sg<86400?Math.round(sg/3600)+' h':sg<86400*365?Math.round(sg/86400)+' días':es(Math.round(sg/86400/365))+' años';
- const num=v=>v<1e6?es(Math.round(v)):v<1e9?es(v/1e6,1)+' millones':v<1e12?es(v/1e9,1)+' mil millones':v.toExponential(1).replace('e+',' × 10^');
+ const num=v=>v<1e6?es(Math.round(v)):v<1e9?es(v/1e6,1)+' millones':v<1e12?es(v/1e9,1)+' mil millones':(()=>{const [m_,e_]=v.toExponential(1).split('e+');return m_.replace('.',',')+' × 10<sup>'+e_+'</sup>';})();
  function pinta(){const c=C(),n=Math.pow(10,+kn.value);$('g-n').textContent=n<1e7?es(Math.round(n)):'10^'+es(+kn.value,1);
   const vals=M.map(([l,f])=>n*n*Math.pow(Math.max(1,f(n)),2)),mx=Math.log10(Math.max(...vals))||1;
   $('g-tabla').innerHTML=M.map(([l,f,co],i)=>{const v=vals[i],w=Math.max(3,100*Math.log10(Math.max(v,1))/mx);return `<div class="gfila"><span>${l}<br><small style="color:var(--muted)">${num(v)} saltos</small></span><span class="bar" style="width:${w}%;background:${co||c.teal}"></span><span class="t">${tiempo(v/1e6)}</span></div>`;}).join('');}
