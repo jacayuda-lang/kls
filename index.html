@@ -213,6 +213,10 @@ details.razon canvas{margin-top:8px}
 .clave b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .paso .vis,.paso .txt{min-width:0}
 @media (max-width:440px){.ctrl{flex-wrap:wrap}.ctrl label{min-width:0;flex-basis:100%}.ctrl input[type=range]{min-width:0}}
+.fuerza{background:var(--card);border:2px solid var(--accentink);border-radius:14px;padding:14px 18px;margin:8px 0 16px}
+.fuerza .t{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accentink);margin-bottom:6px}
+.fuerza ol{margin:0;padding-left:22px}.fuerza li{margin:8px 0;font-size:16px}
+.fuerza li:nth-child(4){background:var(--accentbg);border-radius:8px;padding:6px 10px;margin-left:-10px}
 details.mas{margin:8px 0 4px}details.mas .paso{margin:8px 0 0}
 section{padding-top:22px}
 </style>
@@ -226,7 +230,7 @@ section{padding-top:22px}
 <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>en la mitad izquierda</span><span><i class="dot" style="background:var(--orange)"></i>ya en la mitad derecha</span><span><b>Qué ves:</b> los mismos saltos al azar. En las pesas casi nadie llega al otro lado; en el huevo, enseguida hay puntos por todas partes. De eso va todo.</span></div>
 <div class="btns"><button id="h-go">❚❚ Pausa</button></div>
 </div>
-<div class="conc1"><b class="t">En una frase</b>Los ordenadores responden muchas preguntas <b>paseando al azar</b> por un «espacio de posibilidades» y contando. Solo funciona si no hay <b>pasos estrechos</b> donde quedarse atrapado. La conjetura KLS dice que los espacios <b>sin rincones</b>, una vez deshecho cualquier estiramiento, nunca los esconden, tengan las dimensiones que tengan. Propuesta en 1995, demostrada en 2026 con personas dirigiendo agentes de IA.</div>
+<div class="conc1"><b class="t">En una frase</b>Los ordenadores responden muchas preguntas <b>paseando al azar</b> por un «espacio de posibilidades» y contando. Solo funciona si no hay <b>pasos estrechos</b> donde quedarse atrapado. La conjetura KLS dice que los espacios <b>sin rincones</b>, una vez deshecho cualquier estiramiento, nunca los esconden, tengan las dimensiones que tengan. Propuesta en 1995, demostrada en 2026 con personas dirigiendo agentes de IA. <a href="#idea-fuerza" style="color:inherit;font-weight:700">La idea fuerza, en 5 pasos →</a></div>
 <p class="sub" style="margin:12px 0 4px"><b>El argumento en 9 eslabones</b> (pulsa cualquiera):</p>
 <ol class="cadena"><li><a href="#s0">Andar a oscuras y contar</a></li><li><a href="#s1">Así calculan los ordenadores</a></li><li><a href="#s2">Desde fuera no se puede</a></li><li><a href="#s3">Enemigo: los pasos estrechos</a></li><li><a href="#s4">Casas sin rincones</a></li><li><a href="#s5">La conjetura: ahí no hay</a></li><li><a href="#s6">31 años con un margen</a></li><li><a href="#s7">Resuelta con IA</a></li><li><a href="#s8">Qué cambia</a></li></ol>
 <p class="sub"><a href="video/">Versión animada con voz →</a></p>
@@ -358,6 +362,14 @@ section{padding-top:22px}
 <span class="num">6 · La conjetura</span>
 <h2>La conjetura: sin rincones no hay pasos estrechos escondidos</h2>
 <div class="clave"><b>Idea</b> Parte la casa en dos con un tabique de cualquier forma. En una casa sin rincones, el tabique más pequeño nunca es mucho menor que el mejor tabique recto: como mucho, un número fijo de veces, el mismo en 3 o en un millón de dimensiones. Y si no está estirada, ningún tabique recto es pequeño.</div>
+<div class="fuerza" id="idea-fuerza"><b class="t">La idea fuerza: la división escondida</b>
+<ol>
+<li><b>Lo que hace el ordenador.</b> Tiene unas reglas que dicen qué combinaciones de <span class="m">n</span> números son válidas. En cada salto cambia un poco todos los números al azar, comprueba las reglas, avanza si se cumplen o se queda donde está, y apunta. El resultado solo vale si los apuntes acaban repartidos por igual por todas las combinaciones válidas.</li>
+<li><b>Paso estrecho.</b> Se puede dividir las combinaciones válidas en dos mitades grandes con una frontera tan pequeña que casi ningún salto la cruza. Entonces los apuntes se quedan en una mitad y el resultado sale mal.</li>
+<li><b>Sin rincones.</b> Si dos combinaciones son válidas, cualquier mezcla entre ellas también lo es (pasa con las reglas de sumas con topes, del tipo «no más de…» o «al menos…»). Por eso no puede haber un cuello a la vista.</li>
+<li><b>El peligro de verdad: una división escondida.</b> Una frontera curva y retorcida que parta las combinaciones en dos mitades grandes y sea tan pequeña que casi ningún salto la cruce, como unas pesas retorcidas. Hay infinitas fronteras posibles y, en miles de dimensiones, nadie puede mirarlas una a una.</li>
+<li><b>Lo que dice KLS.</b> Una frontera retorcida nunca es mucho menor que la mejor frontera recta: como mucho, un número fijo de veces, el mismo en 3 o en un millón de dimensiones. Las rectas son fáciles de comprobar y, si la forma no está estirada, ninguna es pequeña. Conclusión: <b>no hay divisiones escondidas</b>. Antes de 2026 ese número solo se sabía acotar con otro que crecía con las dimensiones (el margen), y eso obligaba a dar más saltos para ir sobre seguro.</li>
+</ol></div>
 <div class="paso">
 <div class="vis">
 <canvas class="cv" id="cCortes" height="150"></canvas>
